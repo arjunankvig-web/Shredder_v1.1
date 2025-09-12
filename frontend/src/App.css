@@ -1,0 +1,155 @@
+
+body {
+  body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+}
+
+.app-container {
+  width: 100%;
+  max-width: 1000px;
+  padding: 20px;
+  text-align: center;
+}
+
+.logo {
+  width: 140px;
+  margin: 0 auto 15px auto;
+  display: block;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+}
+
+
+.card {
+  padding: 30px;
+  margin: 20px auto;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  color: #111;
+}
+
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin: 20px 0;
+}
+
+.stat h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.stat p {
+  color: #555;
+}
+
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.start {
+  background: linear-gradient(135deg, #28a745, #34d058);
+}
+
+.stop {
+  background: linear-gradient(135deg, #d32f2f, #ff4b5c);
+}
+
+.reset {
+  background: linear-gradient(135deg, #f39c12, #f1c40f);
+  color: #111;
+}
+
+
+.history-list {
+  list-style: none;
+  padding: 0;
+}
+
+.history-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  font-size: 1rem;
+}
+
+
+.footer {
+  margin-top: 40px;
+  font-size: 0.9rem;
+  color: #666;
+}
+@keyframes animatedGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-background {
+  background: linear-gradient(
+    -45deg,
+    #a18cd1,   /* light purple */
+    #fbc2eb,   /* pinkish-lavender */
+    #fad0c4,   /* very light pink */
+    #a1c4fd,   /* light sky blue */
+    #c2e9fb    /* pastel blue */
+  );
+  background-size: 400% 400%;
+  animation: animatedGradient 15s ease infinite;
+  min-height: 100vh;
+  width: 100%;
+}

@@ -1,0 +1,95 @@
+/* Overlay stays full screen */
+.history-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* so window can float freely */
+  z-index: 999;
+}
+
+/* Floating window */
+.history-window {
+  position: absolute;
+  width: 400px;
+  max-height: 500px;
+  overflow-y: auto;
+  border-radius: 14px;
+  padding: 0;
+  color: #111;
+  pointer-events: all; /* make it clickable */
+  box-shadow: 0px 15px 35px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Header bar (drag handle) */
+.history-header {
+  cursor: grab;
+  background: rgba(240, 240, 240, 0.7);
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 14px 14px 0 0;
+}
+
+.history-header:active {
+  cursor: grabbing;
+}
+
+/* Close button */
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #333;
+  transition: transform 0.2s;
+}
+.close-btn:hover {
+  transform: scale(1.2);
+}
+
+/* History list */
+.history-list {
+  list-style: none;
+  padding: 15px;
+  margin: 0;
+}
+.history-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+.history-list li span {
+  color: #555;
+}
+.empty {
+  padding: 20px;
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
