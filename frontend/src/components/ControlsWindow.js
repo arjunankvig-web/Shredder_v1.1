@@ -15,6 +15,7 @@ const ControlsWindow = ({ isOpen, onClose, onCommand }) => {
         setIsReversing(false);
         break;
       case 'stop':
+      case 'emergency':
         setIsRunning(false);
         setIsReversing(false);
         break;
@@ -60,9 +61,9 @@ const ControlsWindow = ({ isOpen, onClose, onCommand }) => {
       <div style={{ fontWeight: '700', color: '#fff' }}>
         <p>Power Status: <strong>{isPowered ? 'POWERED ON' : 'POWERED OFF'}</strong></p>
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
-          <ControlButton command="start" icon="▶️" isActive={isRunning} />
-          <ControlButton command="stop" icon="⏹️" isActive={!isRunning && !isReversing} />
-          <ControlButton command="reverse" icon="🔄" isActive={isReversing} />
+          <ControlButton command="start" icon="▶️" isActive={isRunning} disabled={!isPowered} />
+          <ControlButton command="stop" icon="⏹️" isActive={!isRunning && !isReversing} disabled={!isPowered} />
+          <ControlButton command="reverse" icon="🔄" isActive={isReversing} disabled={!isPowered} />
           <ControlButton command="power" icon={isPowered ? '🔌' : '🔌❌'} isActive={isPowered} />
         </div>
         <button

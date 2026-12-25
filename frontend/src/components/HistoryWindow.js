@@ -10,18 +10,14 @@ const HistoryWindow = ({ isOpen, onClose, history }) => {
             <thead>
               <tr>
                 <th>Date</th>
-                <th>Count</th>
-                <th>Duration (min)</th>
-                <th>Status</th>
+                <th>Papers Shredded</th>
               </tr>
             </thead>
             <tbody>
               {history.map((rec, idx) => (
                 <tr key={idx} style={{ borderBottom: '1px solid rgba(255,255,255,0.2)' }}>
                   <td>{rec.date}</td>
-                  <td>{rec.count}</td>
-                  <td>{rec.duration}</td>
-                  <td>{rec.status}</td>
+                  <td>{rec.total}</td>
                 </tr>
               ))}
             </tbody>

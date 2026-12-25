@@ -5,7 +5,7 @@ import BinStatusWindow from './BinStatusWindow';
 import ControlsWindow from './ControlsWindow';
 
 
-const MainDashboard = ({ liveCount, runtime, history, batteryLevel, onCommand }) => {
+const MainDashboard = ({ liveCount, runtime, history, batteryLevel, onCommand, isDemo }) => {
   const [openWindow, setOpenWindow] = useState(null);
 
   const features = [
@@ -130,6 +130,12 @@ const MainDashboard = ({ liveCount, runtime, history, batteryLevel, onCommand })
         </div>
       </header>
 
+      {isDemo && (
+        <p style={{ margin: '0 20px', textAlign: 'center', color: '#222', fontWeight: '600' }}>
+          Demo: no shredder is connected, so the live values stay at 0.
+        </p>
+      )}
+
       {/* Feature tiles container */}
       <div style={{
         backgroundColor: 'rgba(255, 255, 255, 0.15)',
@@ -192,7 +198,7 @@ const MainDashboard = ({ liveCount, runtime, history, batteryLevel, onCommand })
         </div>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '1.8rem', color: '#c084fc' }}>{history.length}</div>
-          <div>Sessions Today</div>
+          <div>Days Recorded</div>
         </div>
       </div>
     </div>
