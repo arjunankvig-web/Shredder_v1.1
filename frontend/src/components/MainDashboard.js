@@ -192,7 +192,7 @@ const MainDashboard = ({ liveCount, runtime, history, batteryLevel, onCommand })
         </div>
         <div style={{ textAlign: 'center' }}>
           <div style={{ fontSize: '1.8rem', color: '#c084fc' }}>{history.length}</div>
-          <div>Sessions Today</div>
+          <div>Days Recorded</div>
         </div>
       </div>
     </div>

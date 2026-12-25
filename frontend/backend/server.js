@@ -10,9 +10,12 @@ app.use(cors());
 app.use(express.json());
 
 // MongoDB connection
-console.log("Mongo URI from .env:", process.env.MONGO_URI);
+if (!process.env.MONGO_URI) {
+  console.error("MONGO_URI is not set. Copy .env.example to .env and fill it in.");
+  process.exit(1);
+}
 
-mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("✅ MongoDB connected"))
   .catch(err => console.error("❌ DB Error:", err));
 
