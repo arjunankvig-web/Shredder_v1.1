@@ -25,33 +25,27 @@ const FloatingWindow = ({
     }
   };
 
-  const handleMouseMove = (e) => {
-    if (isDragging) {
-      const newX = e.clientX - dragOffset.x;
-      const newY = e.clientY - dragOffset.y;
-      // Limit window to viewport bounds
-      const maxX = window.innerWidth - size.width;
-      const maxY = window.innerHeight - size.height;
-      setPosition({
-        x: Math.max(0, Math.min(newX, maxX)),
-        y: Math.max(0, Math.min(newY, maxY)),
-      });
-    }
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
-
   useEffect(() => {
-    if (isDragging) {
-      document.addEventListener('mousemove', handleMouseMove);
-      document.addEventListener('mouseup', handleMouseUp);
-      return () => {
-        document.removeEventListener('mousemove', handleMouseMove);
-        document.removeEventListener('mouseup', handleMouseUp);
-      };
-    }
+    if (!isDragging) return;
+
+    const handleMouseMove = (e) => {
+      // Keep the window inside the viewport
+      const { width, height } = windowRef.current.getBoundingClientRect();
+      const maxX = window.innerWidth - width;
+      const maxY = window.innerHeight - height;
+      setPosition({
+        x: Math.max(0, Math.min(e.clientX - dragOffset.x, maxX)),
+        y: Math.max(0, Math.min(e.clientY - dragOffset.y, maxY)),
+      });
+    };
+    const handleMouseUp = () => setIsDragging(false);
+
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
   }, [isDragging, dragOffset]);
 
   if (!isOpen) return null;
@@ -62,10 +56,12 @@ const FloatingWindow = ({
       className="floating-window"
       style={{
         position: 'fixed',
-        top: position.y,
-        left: position.x,
-        width: size.width,
-        height: size.height,
+        // Shrink and move the window when the screen is smaller than it
+        top: `max(0px, min(${position.y}px, 100vh - ${size.height}px))`,
+        left: `max(0px, min(${position.x}px, 100vw - ${size.width}px))`,
+        width: `min(${size.width}px, 100vw)`,
+        height: `min(${size.height}px, 100vh)`,
+        boxSizing: 'border-box',
         backgroundColor: 'rgba(20, 20, 40, 0.95)',
         backdropFilter: 'blur(12px) saturate(180%)',
         border: '1px solid rgba(255,255,255,0.06)',

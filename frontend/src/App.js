@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import "./App.css";
 import MainDashboard from "./components/MainDashboard";
 
-const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5002";
+// A published site can't reach a backend on localhost, so without an address it
+// runs as a demo.
+const API_URL =
+  process.env.REACT_APP_API_URL ||
+  (process.env.NODE_ENV === "production" ? "" : "http://localhost:5002");
 
 // fetch() only rejects on network failure, so treat error responses as errors too
 const readJson = (res) => {
@@ -18,6 +22,7 @@ function App() {
 
   // Fetch live shredder data periodically
   useEffect(() => {
+    if (!API_URL) return;
     const fetchData = () => {
       fetch(`${API_URL}/api/shredder/live`)
         .then(readJson)
@@ -35,6 +40,7 @@ function App() {
 
   // Fetch shredder history once on mount
   useEffect(() => {
+    if (!API_URL) return;
     fetch(`${API_URL}/api/shredder/history`)
       .then(readJson)
       .then((data) => setHistory(data))
@@ -51,6 +57,7 @@ function App() {
 
   // Function to send commands to the shredder backend
   const sendCommand = (cmd) => {
+    if (!API_URL) return;
     fetch(`${API_URL}/api/shredder/command`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -70,6 +77,7 @@ function App() {
       history={history}
       batteryLevel={batteryLevel}
       onCommand={sendCommand}
+      isDemo={!API_URL}
     />
   );
 }
